@@ -1,91 +1,238 @@
-$primary-color: #8b5e3c;
-$secondary-color: #f5eee8;
-$text-color: #333;
-$br: 12px;
+$primary-color: rgb(140, 0, 255);
+$bg-color: rgb(59, 59, 59);
+$gap: 20px;
+$flex-direction: column;
+$font-weight: 900;
 
-@mixin flex-center($direction) {
+@mixin flex-direction($gap) {
   display: flex;
-  justify-content: center;
   align-items: center;
-  flex-direction: $direction;
+  justify-content: center;
+  flex-direction: $flex-direction;
 }
 
-@mixin button-style($bgcolor) {
-  background-color: $bgcolor;
-  color: white;
+@mixin btn-content {
   border: none;
-  padding: 12px 25px;
-  border-radius: $br;
-  cursor: pointer;
-  transition: 0.3s;
-  &:hover {
-    background-color: #5a3c26;
-  }
+  width: 150px;
+  height: 50px;
+  border-radius: 15px;
+  font-size: 20px;
+  font-weight: 900;
 }
 
 * {
-  margin: 0;
-  padding: 0;
+  padding: 0px;
+  margin: 0px;
   box-sizing: border-box;
 }
 
-body {
-  font-family: inherit;
-  color: $text-color;
-}
-
 header {
-  @include flex-center(row);
-  justify-content: space-between;
-  padding: 20px 0%;
+  @include flex-direction($gap);
+  background-color: white;
 
-  .logo {
+  .title {
+    font-weight: bold;
+    padding: 15px;
     color: $primary-color;
-    margin-left: 35px;
   }
 
-  nav {
+  a {
+    color: rgb(56, 56, 56);
+    text-decoration: none;
+    font-weight: $font-weight;
+    padding: 10px;
+  }
+}
+
+.first-section {
+  @include flex-direction($gap);
+  margin-top: 100px;
+  background-color: $bg-color;
+  padding: 30px;
+  height: 350px;
+
+  .section-title {
+    font-size: 55px;
+    padding: 20px;
+    color: white;
+  }
+
+  .section-desc {
+    color: white;
+    padding: 15px;
+  }
+
+  .buttons {
     display: flex;
-    gap: 25px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: $gap;
+    padding: 15px;
 
-    a {
-      text-decoration: none;
-      color: $text-color;
-      transition: 0.3;
-
+    .first-btn {
+      @include btn-content();
+      background-color: $primary-color;
+      color: $bg-color;
       &:hover {
-        color: $primary-color;
+        background-color: rgb(89, 0, 161);
+        transition: 150ms;
+      }
+    }
+
+    .second-btn {
+      @include btn-content();
+      background-color: white;
+      color: $bg-color;
+      &:hover {
+        background-color: rgb(129, 129, 129);
+        transition: 150ms;
       }
     }
   }
-
-  .header-btn {
-    @include button-style($primary-color);
-    margin-right: 35px;
-  }
 }
 
-.hero {
-  background-color: $secondary-color;
-  min-height: 350px;
-  
-  @include flex-center(row);
+.second-section {
+  @include flex-direction($gap);
+  flex-direction: row;
+  padding: 50px;
+  gap: 30px;
+  background-color: rgb(251, 244, 255);
 
-  .hero-content {
-    text-align: center;
+  .box1 {
+    @include flex-direction($gap);
+    border-radius: 20px;
+    width: 300px;
+    height: 200px;
+    background-color: white;
+    box-shadow: 0px -7px 0px 0px rgb(140, 0, 255);
+    -webkit-box-shadow: 0px -7px 0px 0px rgba(140, 0, 255);
+    -moz-box-shadow: 0px -7px 0px 0px rgba(140, 0, 255);
 
-    h1 {
-      font-size: 40px;
-      margin-bottom: 20px;
+    h2 {
+      color: $bg-color;
+      padding: 10px;
     }
 
     p {
-      margin-bottom: 25px;
-      line-height: 1.6;
+      width: 200px;
+      color: $bg-color;
+      font-weight: $font-weight;
+      padding: 10px;
     }
 
-    .hero-btn {
-      @include button-style($primary-color)
+    .price {
+      color: $primary-color;
+      padding: 10px;
     }
   }
+  .box2 {
+    @include flex-direction($gap);
+    border-radius: 20px;
+    width: 300px;
+    height: 200px;
+    background-color: white;
+    box-shadow: 0px -7px 0px 0px rgb(140, 0, 255);
+    -webkit-box-shadow: 0px -7px 0px 0px rgba(140, 0, 255);
+    -moz-box-shadow: 0px -7px 0px 0px rgba(140, 0, 255);
+
+    h2 {
+      color: $bg-color;
+      padding: 10px;
+    }
+
+    p {
+      width: 200px;
+      color: $bg-color;
+      font-weight: $font-weight;
+      padding: 10px;
+    }
+
+    .price {
+      color: $primary-color;
+      padding: 10px;
+    }
+  }
+  .box3 {
+    @include flex-direction($gap);
+    border-radius: 20px;
+    width: 300px;
+    height: 200px;
+    background-color: white;
+    box-shadow: 0px -7px 0px 0px rgb(140, 0, 255);
+    -webkit-box-shadow: 0px -7px 0px 0px rgba(140, 0, 255);
+    -moz-box-shadow: 0px -7px 0px 0px rgba(140, 0, 255);
+
+    h2 {
+      color: $bg-color;
+      padding: 10px;
+    }
+
+    p {
+      width: 200px;
+      color: $bg-color;
+      font-weight: $font-weight;
+      padding: 10px;
+    }
+
+    .price {
+      color: $primary-color;
+      padding: 10px;
+    }
+  }
+}
+
+.third-section {
+  @include flex-direction($gap);
+  padding: 50px;
+  gap: 30px;
+  background-color: rgb(251, 244, 255);
+
+  .item1 {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    width: 50%;
+    height: 55px;
+    padding: 15px;
+    box-shadow: -7.5px 0px 0px 0px rgb(0, 226, 30);
+    -webkit-box-shadow: -7.5px 0px 0px -0px rgba(0, 226, 30);
+    -moz-box-shadow: -7.5px 0px 0px 0px rgba(0, 226, 30);
+  }
+
+  .item2 {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    width: 50%;
+    height: 55px;
+    padding: 15px;
+    box-shadow: -7.5px 0px 0px 0px rgb(251, 255, 0);
+    -webkit-box-shadow: -7.5px 0px 0px -0px rgb(251, 255, 0);
+    -moz-box-shadow: -7.5px 0px 0px 0px rgb(251, 255, 0);
+  }
+
+  .item3 {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 10px;
+    width: 50%;
+    height: 55px;
+    padding: 15px;
+    box-shadow: -7.5px 0px 0px 0px rgb(255, 0, 0);
+    -webkit-box-shadow: -7.5px 0px 0px -0px rgba(255, 0, 0);
+    -moz-box-shadow: -7.5px 0px 0px 0px rgba(255, 0, 0);
+  }
+}
+
+footer {
+  @include flex-direction($gap);
+  background-color: $bg-color;
+  font-weight: $font-weight;
+  font-size: 20px;
+  height: 60px;
+  color: white;
 }
