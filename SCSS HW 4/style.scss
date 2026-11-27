@@ -1,6 +1,6 @@
-$primary-color: rgb(0, 143, 76);
+$primary-color: rgb(0, 114, 61);
 $secondary-color: rgb(104, 104, 104);
-$bg-color: rgb(220, 255, 217);
+$bg-color: rgb(239, 255, 245);
 $gap: 20px;
 $flex-direction: column;
 $font-weight: 900;
@@ -9,7 +9,8 @@ $font-weight: 900;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-direction: $flex-direction;
+  flex-direction: column;
+  gap: 20px;
 }
 
 @mixin btn-content {
@@ -17,29 +18,144 @@ $font-weight: 900;
   width: 150px;
   height: 50px;
   border-radius: 15px;
-  font-size: 20px;
+  font-size: 15.5px;
   font-weight: 900;
+  background-color: $primary-color;
+  color: white;
 }
 
 * {
   padding: 0;
   margin: 0;
   box-sizing: border-box;
-}
-
-img {
-  width: 100px;
-  height: 50px;
+  font-family: sans-serif;
 }
 
 header {
   display: flex;
   align-items: center;
   justify-content: space-around;
+  padding: 30px;
+
+  .title {
+    color: $primary-color;
+  }
   
   nav {
+    a {
+      text-decoration: none;
+      color: $secondary-color;
+      font-weight: $font-weight;
+      font-size: 20px;
+      padding: 20px;
+    }
   }
 
   .header-btn {
+    @include btn-content();
+  }
+}
+
+.first-section {
+  @include flex-direction($gap);
+  padding: 150px;
+  background-color: $bg-color;
+
+  .section-title {
+    font-size: 50px;
+    color: $primary-color;
+  }
+
+  .section-desc {
+    color: $secondary-color;
+    padding: 20px;
+  }
+
+  .menu-btn {
+    @include btn-content();
+  }
+}
+
+.menu {
+  @include flex-direction($gap);
+  color: $primary-color;
+  padding: 75px;
+}
+
+.second-section {
+  @include flex-direction($gap);
+  flex-direction: row;
+  gap: 50px;
+  padding: 50px;
+
+  .item1 {
+    @include flex-direction($gap);
+    height: 450px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+    -webkit-box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+
+    .img1 {
+      width: 375px;
+      height: 250px;
+      margin-bottom: 25px;
+    }
+
+    .items {
+      @include flex-direction($gap);
+      margin-bottom: 40px;
+    }
+  }
+
+  .item2 {
+    @include flex-direction($gap);
+    height: 450px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+    -webkit-box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+
+    .img2 {
+      width: 375px;
+      height: 250px;
+      margin-bottom: 25px;
+    }
+
+    .items {
+      @include flex-direction($gap);
+      margin-bottom: 40px;
+    }
+  }
+
+  .item3 {
+    @include flex-direction($gap);
+    height: 450px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+    -webkit-box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+    -moz-box-shadow: 0px 0px 20px 0px rgba(0,0,0,0.75);
+
+    .img3 {
+      width: 375px;
+      height: 250px;
+      margin-bottom: 25px;
+    }
+
+    .items {
+      @include flex-direction($gap);
+      margin-bottom: 40px;
+    }
+  }
+
+  .item-desc {
+    color: $secondary-color;
+  }
+
+  .item-price {
+    color: $primary-color;
   }
 }
