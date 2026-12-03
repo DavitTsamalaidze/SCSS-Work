@@ -1,0 +1,28 @@
+.card, .card .html-card, .card .js-card, .card .css-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 30px;
+  background-color: gray;
+  border: 4px solid black;
+  border-radius: 20px;
+  padding: 20px;
+  height: 300px;
+}
+.card .html-card, .card .js-card, .card .css-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 400px;
+  height: 250px;
+}
+.card .css-card {
+  border: 4px solid red;
+  color: yellowgreen;
+}
+.card .js-card {
+  border: 4px solid orange;
+  color: blue;
+}/*# sourceMappingURL=style.css.map */
